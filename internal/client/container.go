@@ -113,6 +113,10 @@ type Port struct {
 // the spec left them to defaults; Env excludes the image's own environment.
 type Container struct {
 	ContainerSpec
+	// ImageUnknown means the image was deleted, or is unreadable, which the
+	// runtime does not report as an error (container 1.8.0). Env then
+	// includes the image's environment, and Command its entrypoint.
+	ImageUnknown bool
 	MemoryBytes  int64
 	ShmSizeBytes int64  // 0 for the runtime's default
 	State        string // "running", "stopped", …
@@ -129,7 +133,7 @@ type Address struct {
 }
 
 // containerJSON is one entry of `container list --all --format json`
-// (container 1.7.1).
+// (container 1.8.0).
 type containerJSON struct {
 	ID            string `json:"id"`
 	Configuration struct {
@@ -390,7 +394,7 @@ func (c CLI) Containers(ctx context.Context) ([]Container, error) {
 // environment the container inherits from its image.
 func (j containerJSON) container(images []imageJSON) Container {
 	cfg := j.Configuration
-	defaults := imageConfig(images, cfg.Image.Reference, cfg.Platform)
+	defaults, found := imageConfig(images, cfg.Image.Reference, cfg.Platform)
 	ctr := Container{
 		ContainerSpec: ContainerSpec{
 			Name:    j.ID,
@@ -402,6 +406,7 @@ func (j containerJSON) container(images []imageJSON) Container {
 			CapAdd:  cfg.CapAdd,
 			CapDrop: cfg.CapDrop,
 		},
+		ImageUnknown: !found,
 		MemoryBytes:  cfg.Resources.MemoryInBytes,
 		ShmSizeBytes: cfg.ShmSize,
 		State:        j.Status.State,
@@ -509,17 +514,18 @@ func SplitProcess(argv, entrypoint []string) (ep, args []string) {
 }
 
 // imageConfig returns the configuration of the image variant a container
-// runs. An image deleted since the container was created has none.
-func imageConfig(images []imageJSON, reference string, platform platformJSON) imageDefaults {
+// runs, and whether the image is in the list: one deleted since the
+// container was created, or unreadable, is not.
+func imageConfig(images []imageJSON, reference string, platform platformJSON) (imageDefaults, bool) {
 	for _, i := range images {
 		if i.Configuration.Name != reference {
 			continue
 		}
 		for _, v := range i.Variants {
 			if v.Platform == platform {
-				return v.Config.Config
+				return v.Config.Config, true
 			}
 		}
 	}
-	return imageDefaults{}
+	return imageDefaults{}, false
 }

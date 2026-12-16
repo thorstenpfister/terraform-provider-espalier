@@ -348,7 +348,7 @@ func (r *containerResource) read(ctx context.Context, name string, prior contain
 		return
 	}
 	m := containerValue(ctx, c, diags)
-	m.Env = labelsValue(ctx, c.Env, prior.Env, diags)
+	m.Env = envValue(ctx, c, prior, diags)
 	m.Labels = labelsValue(ctx, c.Labels, prior.Labels, diags)
 	if !prior.Image.IsNull() && !prior.Image.IsUnknown() {
 		resolved, err := r.client.ImageName(ctx, prior.Image.ValueString())
@@ -492,6 +492,33 @@ func keepObserved(ctx context.Context, plan, state containerModel, prior tfsdk.S
 	if unchanged.Raw.Equal(prior.Raw) {
 		resp.Plan = unchanged
 	}
+}
+
+// envValue is the environment the container adds to its image's. Without the
+// image the two cannot be told apart: the recorded environment is kept while
+// the container still has it, rather than replace a healthy container.
+func envValue(ctx context.Context, c *client.Container, prior containerModel, diags *diag.Diagnostics) types.Map {
+	reported := labelsValue(ctx, c.Env, prior.Env, diags)
+	if !c.ImageUnknown {
+		return reported
+	}
+	if prior.Name.IsNull() { // importing: nothing recorded
+		diags.AddAttributeWarning(path.Root("env"), "Image of the container not found",
+			fmt.Sprintf("The image %s of container %s is missing or unreadable, so env includes the image's own "+
+				"environment, and applying may replace the container. Pull the image and refresh before applying.", c.Image, c.Name))
+		return reported
+	}
+	if prior.Env.IsUnknown() {
+		return reported
+	}
+	var recorded map[string]string
+	diags.Append(prior.Env.ElementsAs(ctx, &recorded, false)...)
+	for k, v := range recorded {
+		if got, ok := c.Env[k]; !ok || got != v {
+			return reported
+		}
+	}
+	return prior.Env
 }
 
 // keepWrittenEntrypoint splits the process at the entrypoint as written, if

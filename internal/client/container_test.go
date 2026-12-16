@@ -7,7 +7,7 @@ import (
 	"testing"
 )
 
-// Trimmed from container 1.7.1: the probe container from
+// Trimmed from container 1.7.1 (same format in 1.8.0): the probe container from
 // TestCreateContainerArgs, running.
 const containersJSON = `[{"id":"probe","configuration":{
 "capAdd":["CAP_NET_RAW"],"capDrop":["CAP_MKNOD"],"id":"probe",
@@ -191,5 +191,20 @@ func TestSplitProcess(t *testing.T) {
 		if !reflect.DeepEqual(ep, tc.wantEP) || !reflect.DeepEqual(args, tc.wantArgs) {
 			t.Errorf("SplitProcess(%q, %q) = %q, %q; want %q, %q", tc.argv, tc.entrypoint, ep, args, tc.wantEP, tc.wantArgs)
 		}
+	}
+}
+
+// Without its image, deleted or unreadable (container 1.8.0 leaves those out
+// of the list without an error), the container's whole environment is
+// reported, and marked as such.
+func TestContainerImageUnknown(t *testing.T) {
+	f := fakeRunner{"list --all --format json": {out: containersJSON}, "image list --format json": {out: `[]`}}
+	got, err := CLI{Run: f.run}.Container(context.Background(), "probe")
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := map[string]string{"FOO": "bar", "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"}
+	if !got.ImageUnknown || !reflect.DeepEqual(got.Env, want) {
+		t.Errorf("got ImageUnknown %t, Env %v; want true, %v", got.ImageUnknown, got.Env, want)
 	}
 }
