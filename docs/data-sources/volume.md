@@ -30,7 +30,7 @@ data "espalier_volume" "data" {
 - `format` (String) Filesystem of the volume, e.g. `ext4`.
 - `id` (String) The volume's name.
 - `labels` (Map of String) Labels attached to the volume.
-- `options` (Map of String) Driver-specific options (`--opt key=value`). Use `size` for the size, not an option.
+- `options` (Map of String) Driver-specific options (`--opt key=value`). Use `size` for the size, not an option. `journal` sets the ext4 journal of the volume: `ordered`, `writeback` or `journal`, optionally with a size (e.g. `ordered:64M`), or `none`. Since `container` 1.8.0 volumes get an `ordered` journal by default, which protects their contents when the Mac shuts down uncleanly; volumes created by earlier versions have none. The journal is fixed when the volume is created, so changing it, like any option, replaces the volume and its data.
 - `size` (String) Size in bytes, with an optional `K`, `M`, `G`, `T` or `P` suffix, e.g. `2G`. If not set, the runtime creates a sparse 512 GiB image.
 - `size_bytes` (Number) Size of the volume in bytes.
 - `source` (String) Host path of the volume's disk image.

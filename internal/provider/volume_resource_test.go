@@ -79,8 +79,26 @@ resource "espalier_volume" "test" {
 				},
 			},
 			{ResourceName: addr, ImportState: true, ImportStateId: name, ImportStateVerify: true},
+			// Journal modes are reported as written.
+			{Config: journalConfig(name, "none"), ConfigStateChecks: journal("none")},
+			{Config: journalConfig(name, "ordered:64M"), ConfigStateChecks: journal("ordered:64M")},
+			{Config: journalConfig(name, "sometimes"), ExpectError: regexp.MustCompile(`invalid\s+journal\s+mode`)},
 		},
 	})
+}
+
+func journalConfig(name, mode string) string {
+	return fmt.Sprintf(`
+resource "espalier_volume" "test" {
+  name    = %q
+  size    = "1G"
+  options = { journal = %q }
+}`, name, mode)
+}
+
+func journal(mode string) []statecheck.StateCheck {
+	return []statecheck.StateCheck{statecheck.ExpectKnownValue("espalier_volume.test", tfjsonpath.New("options"),
+		knownvalue.MapExact(map[string]knownvalue.Check{"journal": knownvalue.StringExact(mode)}))}
 }
 
 func checkVolumesGone(names ...string) resource.TestCheckFunc {

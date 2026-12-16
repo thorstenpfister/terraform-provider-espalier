@@ -10,3 +10,10 @@ resource "espalier_volume" "cache" {
     owner = "ci"
   }
 }
+
+# Contents that can be recreated do not need the default journal.
+resource "espalier_volume" "scratch" {
+  name    = "scratch"
+  size    = "10G"
+  options = { journal = "none" }
+}

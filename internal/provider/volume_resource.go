@@ -80,11 +80,16 @@ func (r *volumeResource) Schema(_ context.Context, _ resource.SchemaRequest, res
 				PlanModifiers:       replaceMap,
 			},
 			"options": schema.MapAttribute{
-				MarkdownDescription: "Driver-specific options (`--opt key=value`). Use `size` for the size, not an option.",
-				ElementType:         types.StringType,
-				Optional:            true,
-				PlanModifiers:       replaceMap,
-				Validators:          []validator.Map{mapvalidator.KeysAre(stringvalidator.NoneOf("size"))},
+				MarkdownDescription: "Driver-specific options (`--opt key=value`). Use `size` for the size, not an option. " +
+					"`journal` sets the ext4 journal of the volume: `ordered`, `writeback` or `journal`, optionally " +
+					"with a size (e.g. `ordered:64M`), or `none`. Since `container` 1.8.0 volumes get an `ordered` " +
+					"journal by default, which protects their contents when the Mac shuts down uncleanly; volumes " +
+					"created by earlier versions have none. The journal is fixed when the volume is created, so " +
+					"changing it, like any option, replaces the volume and its data.",
+				ElementType:   types.StringType,
+				Optional:      true,
+				PlanModifiers: replaceMap,
+				Validators:    []validator.Map{mapvalidator.KeysAre(stringvalidator.NoneOf("size"))},
 			},
 			"size_bytes": schema.Int64Attribute{
 				MarkdownDescription: "Size of the volume in bytes.",
