@@ -61,6 +61,7 @@ that names both versions.
 
 | Provider | Verified against `container` |
 |----------|------------------------------|
+| 0.2.0    | 1.8.0                        |
 | 0.1.0    | 1.7.1                        |
 
 Provider versions follow [semantic versioning](https://semver.org) of the
@@ -74,7 +75,7 @@ terraform {
   required_providers {
     espalier = {
       source  = "thorstenpfister/espalier"
-      version = "~> 0.1"
+      version = "~> 0.2"
     }
   }
 }
@@ -138,14 +139,14 @@ its size, and skip what would change your default machine.
 
 ### Upgrading the runtime
 
-The provider is verified against **`container` 1.7.1**, and
+The provider is verified against **`container` 1.8.0**, and
 `TestAccTestedVersion` fails on any other version, so an upgrade gets a
 deliberate check:
 
 1. Run `make testacc` and `make testacc-tofu`. Output formats and behaviour
-   are checked against the real CLI there; the client's unit-test fixtures are
-   snapshots of the tested version.
-2. Review what was written for that version: `grep -rn 1.7.1 internal/` lists
+   are checked against the real CLI there; the client's unit-test fixtures
+   name the version they were captured from.
+2. Review what was written for that version: `grep -rn 1.8.0 internal/` lists
    the output formats the client decodes and the workarounds (e.g. `build
    --quiet` hanging without a terminal).
 3. Check whether upstream fixed what this provider works around or leaves out:

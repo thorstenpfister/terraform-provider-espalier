@@ -22,7 +22,7 @@ type Image struct {
 }
 
 // imageJSON is one entry of `container image list --format json`
-// (container 1.7.1).
+// (container 1.8.0).
 type imageJSON struct {
 	Configuration struct {
 		Name       string `json:"name"`

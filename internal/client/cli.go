@@ -94,7 +94,7 @@ func (c CLI) System(ctx context.Context) (System, error) {
 		} `json:"server"`
 	}
 	// While the services are stopped the CLI exits non-zero but still prints
-	// the status, e.g. {"status":"unregistered"} (1.7.1).
+	// the status, e.g. {"status":"unregistered"} (1.8.0).
 	out, err := c.Run(ctx, "system", "status", "--format", "json")
 	var exit *ExitError
 	if err != nil && !errors.As(err, &exit) {
@@ -125,7 +125,7 @@ func (c CLI) System(ctx context.Context) (System, error) {
 }
 
 // propertiesJSON is the output of `container system property list --format
-// json` (container 1.7.1; keys from its config.toml reference).
+// json` (container 1.8.0; keys from its config.toml reference).
 type propertiesJSON struct {
 	Build struct {
 		CPUs    int64  `json:"cpus"`

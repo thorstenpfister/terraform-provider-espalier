@@ -26,7 +26,7 @@ type Volume struct {
 }
 
 // volumeJSON is one entry of `container volume list --format json`
-// (container 1.7.1). A requested size is kept verbatim in options.size.
+// (container 1.8.0). A requested size is kept verbatim in options.size.
 type volumeJSON struct {
 	ID            string `json:"id"`
 	Configuration struct {

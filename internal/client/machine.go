@@ -53,7 +53,7 @@ type Machine struct {
 }
 
 // machineJSON is the output of `container machine inspect` (container
-// 1.7.1); `machine list` has only a summary, but the default flag.
+// 1.8.0); `machine list` has only a summary, but the default flag.
 type machineJSON struct {
 	ID    string `json:"id"`
 	Image struct {

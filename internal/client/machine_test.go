@@ -7,7 +7,7 @@ import (
 	"testing"
 )
 
-// From container 1.7.1.
+// From container 1.7.1 (same format in 1.8.0).
 const (
 	machineListJSON    = `[{"memory":1073741824,"ipAddress":"192.168.64.120","cpus":2,"default":true,"id":"dev","status":"running","diskSize":43307008,"createdDate":"2026-11-13T10:59:52Z"}]`
 	machineInspectJSON = `[{"containerId":"dev-b5a446","cpus":2,"createdDate":"2026-11-13T10:59:52Z","diskSize":43614208,"homeMount":"none","id":"dev",

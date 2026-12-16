@@ -38,7 +38,7 @@ type BuilderSettings struct {
 }
 
 // builderJSON is one entry of `container builder status --format json`
-// (container 1.7.1): the builder container, or none if it was deleted.
+// (container 1.8.0): the builder container, or none if it was deleted.
 type builderJSON struct {
 	Status struct {
 		State string `json:"state"`
@@ -52,7 +52,7 @@ const buildErrorLines = 20
 // BuildImage builds an image with the builder, which the runtime starts if
 // it is not running.
 func (c CLI) BuildImage(ctx context.Context, spec BuildSpec) error {
-	// --quiet hangs when the output is not a terminal (1.7.1).
+	// --quiet hangs when the output is not a terminal (1.8.0).
 	args := []string{"build", "--progress", "plain"}
 	if spec.Dockerfile != "" {
 		args = append(args, "--file", spec.Dockerfile)

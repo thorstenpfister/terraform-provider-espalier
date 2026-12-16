@@ -23,7 +23,7 @@ const defaultCLIPath = "container"
 // testedCLIVersion is the container version this provider release was
 // verified against; see "Compatibility" and "Upgrading the runtime" in the
 // README.
-const testedCLIVersion = "1.7.1"
+const testedCLIVersion = "1.8.0"
 
 type espalierProvider struct {
 	version string

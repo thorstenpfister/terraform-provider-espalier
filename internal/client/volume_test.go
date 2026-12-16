@@ -7,7 +7,7 @@ import (
 	"testing"
 )
 
-// Captured from container 1.7.1: a default volume and one with a size and label.
+// Captured from container 1.7.1 (same format in 1.8.0): a default volume and one with a size and label.
 const volumesJSON = `[
 {"configuration":{"driver":"local","format":"ext4","labels":{},"name":"plain","options":{},"sizeInBytes":549755813888,"source":"/vols/plain/volume.img"},"id":"plain"},
 {"configuration":{"driver":"local","format":"ext4","labels":{"a":"b"},"name":"sized","options":{"size":"2G","foo":"bar"},"sizeInBytes":2147483648,"source":"/vols/sized/volume.img"},"id":"sized"}

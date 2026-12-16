@@ -24,7 +24,7 @@ func TestNormalizeReference(t *testing.T) {
 	}
 }
 
-// Trimmed from container 1.7.1: an index with two platforms and an
+// Trimmed from container 1.7.1 (same format in 1.8.0): an index with two platforms and an
 // attestation manifest.
 const imagesJSON = `[{"configuration":{"descriptor":{"digest":"sha256:a7db","mediaType":"application/vnd.oci.image.index.v1+json","size":9535},"name":"docker.io/library/busybox:1.37"},"id":"a7db",
 "variants":[{"platform":{"architecture":"amd64","os":"linux"},"size":2212583},{"platform":{"architecture":"unknown","os":"unknown"},"size":2752},{"platform":{"architecture":"arm64","os":"linux","variant":"v8"},"size":1901860}]}]`

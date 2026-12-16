@@ -8,7 +8,7 @@ import (
 	"testing"
 )
 
-// Trimmed from container 1.7.1: a cluster with one worker and no CNI.
+// Trimmed from container 1.7.1 (same format in 1.8.0): a cluster with one worker and no CNI.
 const (
 	clustersJSON = `[{"id":"lab","configuration":{"cni":"NONE","kubernetesVersion":"v1.35.5","labels":{},"name":"lab",
 "nodes":[{"kind":"linux","name":"lab","roles":["control-plane"]},{"kind":"linux","name":"lab-worker-1","roles":["worker"]}],

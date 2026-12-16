@@ -173,7 +173,7 @@ resource "espalier_cluster" "test" {
 
 // killNode kills the VM process of a cluster node, as a crash or a runtime
 // restart would stop it: `container stop` does not see node containers.
-// The runtime then reports the cluster as degraded (container 1.7.1).
+// The runtime then reports the cluster as degraded (container 1.8.0).
 func killNode(t *testing.T, node string) {
 	t.Helper()
 	out, err := exec.Command("pgrep", "-f", "container-runtime-linux start --root .*/containers/"+node+" ").Output()

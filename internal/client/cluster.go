@@ -52,7 +52,7 @@ type ClusterNode struct {
 }
 
 // clusterJSON is one entry of `container cluster list --format json`
-// (container 1.7.1).
+// (container 1.8.0).
 type clusterJSON struct {
 	ID            string `json:"id"`
 	Configuration struct {
@@ -199,7 +199,7 @@ func (c CLI) ClusterKubeconfig(ctx context.Context, name string) ([]byte, error)
 
 // withCurrentContext selects the kubeconfig's only context if none is:
 // write-config leaves current-context unset in a new file (container
-// 1.7.1), so kubectl would fall back to localhost:8080.
+// 1.8.0), so kubectl would fall back to localhost:8080.
 func withCurrentContext(config []byte) ([]byte, error) {
 	var kc struct {
 		CurrentContext string `yaml:"current-context"`

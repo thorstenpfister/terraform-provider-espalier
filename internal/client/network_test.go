@@ -7,7 +7,7 @@ import (
 	"testing"
 )
 
-// Captured from container 1.7.1: a host-only network with a requested subnet
+// Captured from container 1.7.1 (same format in 1.8.0): a host-only network with a requested subnet
 // and label, one with a requested IPv6 prefix, and one left to the runtime.
 const networksJSON = `[
 {"configuration":{"ipv4Subnet":"192.168.200.0/24","labels":{"a":"b"},"mode":"hostOnly","name":"fixed","options":{},"plugin":"container-network-vmnet"},"id":"fixed","status":{"ipv4Gateway":"192.168.200.1","ipv4Subnet":"192.168.200.0/24","ipv6Subnet":"fdf5:4514:5137:7b::/64"}},

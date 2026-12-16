@@ -22,10 +22,11 @@ func (f fakeRunner) run(_ context.Context, args ...string) ([]byte, error) {
 	return []byte(r.out), r.err
 }
 
-// Captured from container 1.7.1.
+// Versions and status as container 1.8.0 reports them; the properties were
+// captured from 1.7.1 (same format in 1.8.0).
 const (
-	versionJSON = `[{"appName":"container","buildType":"release","commit":"unspecified","version":"1.7.1"},{"appName":"container-apiserver","buildType":"release","commit":"unspecified","version":"1.7.1"}]`
-	statusJSON  = `{"client":{"appName":"container","version":"1.7.1"},"server":{"appName":"container-apiserver","version":"1.7.1"},"status":"running"}`
+	versionJSON = `[{"appName":"container","buildType":"release","commit":"unspecified","version":"1.8.0"},{"appName":"container-apiserver","buildType":"release","commit":"unspecified","version":"1.8.0"}]`
+	statusJSON  = `{"client":{"appName":"container","version":"1.8.0"},"server":{"appName":"container-apiserver","version":"1.8.0"},"status":"running"}`
 	propsJSON   = `{"build":{"cpus":2,"image":"ghcr.io/apple/container-builder-shim/builder:0.13.3","memory":"2048mb","rosetta":true},"container":{"cpus":4,"memory":"1gb","dns":{"nameservers":["1.1.1.1"]}},"dns":{"domain":"test"},"kernel":{"binaryPath":"opt/kata/share/kata-containers/vmlinux-6.18.56-208-debug","digest":"sha256:2c5b","url":"https://github.com/kata-containers/kata-containers/releases/download/4.3.1/kata-static-4.3.1-arm64.tar.zst"},"machine":{"cpus":5,"homeMount":"rw","memory":"12gb","virtualization":false},"network":{"subnet":"192.168.100.0/24"},"registry":{"domain":"docker.io"},"vminit":{"image":"ghcr.io/apple/containerization/vminit:0.54.0"}}`
 )
 
@@ -42,8 +43,8 @@ func TestSystemRunning(t *testing.T) {
 	want := System{
 		Running:       true,
 		Status:        "running",
-		ClientVersion: "1.7.1",
-		ServerVersion: "1.7.1",
+		ClientVersion: "1.8.0",
+		ServerVersion: "1.8.0",
 		Kernel: Kernel{
 			BinaryPath: "opt/kata/share/kata-containers/vmlinux-6.18.56-208-debug",
 			URL:        "https://github.com/kata-containers/kata-containers/releases/download/4.3.1/kata-static-4.3.1-arm64.tar.zst",
@@ -63,14 +64,14 @@ func TestSystemRunning(t *testing.T) {
 func TestSystemStopped(t *testing.T) {
 	f := fakeRunner{
 		"system version --format json": {out: versionJSON},
-		// Captured from container 1.7.1 after `container system stop`.
+		// Captured from container 1.8.0 after `container system stop`.
 		"system status --format json": {out: `{"status":"unregistered"}`, err: &ExitError{Code: 1}},
 	}
 	got, err := CLI{Run: f.run}.System(context.Background())
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := System{Status: "unregistered", ClientVersion: "1.7.1"}
+	want := System{Status: "unregistered", ClientVersion: "1.8.0"}
 	if !reflect.DeepEqual(got, want) {
 		t.Errorf("got %+v, want %+v", got, want)
 	}
@@ -107,7 +108,7 @@ func TestParseMemorySize(t *testing.T) {
 func TestVersion(t *testing.T) {
 	f := fakeRunner{"system version --format json": {out: versionJSON}}
 	got, err := CLI{Run: f.run}.Version(context.Background())
-	if err != nil || got != "1.7.1" {
+	if err != nil || got != "1.8.0" {
 		t.Fatalf("got %q, %v", got, err)
 	}
 }

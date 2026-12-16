@@ -28,7 +28,7 @@ type Network struct {
 }
 
 // networkJSON is one entry of `container network list --format json`
-// (container 1.7.1).
+// (container 1.8.0).
 type networkJSON struct {
 	ID            string `json:"id"`
 	Configuration struct {
